@@ -365,8 +365,17 @@ const Loader = () => {
 };
 
 export default function App() {
-  const [isLight, setIsLight] = useState(false);
+  const [isLight, setIsLight] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     // Simulate loading time
@@ -410,8 +419,8 @@ export default function App() {
       <GridBackground isLight={isLight} />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <nav className={`fixed top-0 left-0 w-full z-50 px-6 transition-all duration-300 ${isScrolled ? 'py-4' : 'py-6'}`}>
+        <div className={`max-w-7xl mx-auto flex justify-between items-center transition-all duration-300 ${isScrolled ? 'glass-card px-6 py-3 rounded-2xl shadow-lg' : ''}`}>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -474,7 +483,7 @@ export default function App() {
                     <Mail className="w-5 h-5" /> Hire Me
                   </a>
                   <a
-                    href="/JACK-GILBERT bl 1-J-FlowCV-Resume-20250529 (4)_250529_005504 .pdf"
+                    href="/Jack_Gilbert_Resume.pdf"
                     download="Jack_Gilbert_Resume.pdf"
                     className="glass-card border border-orange-500/30 text-orange-500 px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-orange-500/10 hover:scale-105 transition-all duration-300"
                   >
